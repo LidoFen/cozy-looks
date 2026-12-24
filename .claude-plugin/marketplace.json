@@ -1,0 +1,14 @@
+{
+  "name": "cozy-looks",
+  "description": "Animated looks and lo-fi tapes for Claude Code",
+  "owner": {
+    "name": "LidoFen"
+  },
+  "plugins": [
+    {
+      "name": "cozy-looks",
+      "source": "./",
+      "description": "Three animated looks for Claude, a pixel art Christmas, a cozy neon city and a paper-cut autumn lake, each with its own lo-fi tape"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "cozy-looks",
+  "version": "1.0.0",
+  "description": "Three animated looks for Claude, a pixel art Christmas, a cozy neon city and a paper-cut autumn lake, each with its own lo-fi tape",
+  "author": {
+    "name": "LidoFen"
+  },
+  "repository": "https://github.com/LidoFen/cozy-looks",
+  "license": "MIT",
+  "keywords": [
+    "theme",
+    "animated",
+    "lo-fi",
+    "pixel-art",
+    "cozy"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "types": "./types/index.d.ts"
+}
