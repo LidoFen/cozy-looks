@@ -8,7 +8,7 @@ Three animated looks for Claude Code in the Claude desktop app, each with its ow
 | A pixel art evening with falling snow, a cabin and a fox by the campfire. | Rain on a neon city, seen from a lamp-lit window with a sleepy cat. | A paper-cut lake in autumn, with koi, lanterns and a sleepy red panda. |
 | **Tape:** a slow music box waltz. | **Tape:** late-night electric piano and sax. | **Tape:** plucked strings and a bamboo flute. |
 
-The animals wake up, look around and yawn at random, and now and then something else happens. Keep an eye on the sky and the water.
+The animals wake up, look around and yawn at random, and now and then something else happens. Keep an eye on the sky, the water, and the table the cat sleeps on.
 
 ## Install
 

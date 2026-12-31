@@ -1,6 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import { catNap } from '../hooks/cat'
+import { NEON } from '../hooks/neon'
 import { foxNap } from '../hooks/fox'
 import { lakeEvents } from '../hooks/lake'
 import { MAPLE } from '../hooks/maple'
@@ -157,6 +158,26 @@ test('every nap has all four moves, in order of time', () => {
     }
     expect(css.length < 80000).toBe(true)
   }
+})
+
+test('now and then a rat runs by, and the cat jumps while it is there', () => {
+  const css = catNap()
+  const poses = (part: string) =>
+    [...css.split(`@keyframes cat-${part}{`)[1]!.split('}}')[0]!.matchAll(/([\d.]+)%\{([^}]*)/g)].map(m => ({ at: Number(m[1]) * 9, css: m[2]! }))
+  const rat = poses('rat')
+  const comes = rat.filter((pose, i) => pose.css.startsWith('opacity:1') && rat[i - 1]!.css.startsWith('opacity:0')).map(pose => pose.at)
+  const leaps = poses('hop').filter(pose => pose.css.includes(',-84px')).map(pose => pose.at)
+  expect(comes.length > 0 && comes.length < 7).toBe(true)
+  expect(leaps.length).toBe(comes.length)
+  expect(leaps.every((at, i) => at - comes[i]! > 4 && at - comes[i]! < 5.5)).toBe(true)
+  // It crosses back to its hiding place unseen.
+  expect(rat.every((pose, i) => !pose.css.includes('(-120px') || pose.css.startsWith('opacity:0') || rat[i + 1]!.css.startsWith('opacity:0'))).toBe(true)
+  for (const part of ['rat', 'sniff', 'stepA', 'stepB', 'hop', 'body', 'legs', 'puff']) {
+    expect(NEON.includes(`cat-${part}`)).toBe(true)
+    const times = poses(part).map(pose => pose.at)
+    expect(times.every((t, i) => i === 0 || t > times[i - 1]!)).toBe(true)
+  }
+  for (let i = 0; i < 60; i += 1) expect(NEON.length + catNap().length < 131072).toBe(true)
 })
 
 test('the snow scene comes alive too, and always fits', async ($, on) => {
